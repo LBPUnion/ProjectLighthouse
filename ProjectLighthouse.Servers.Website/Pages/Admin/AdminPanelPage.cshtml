@@ -50,7 +50,8 @@ else
 {
     <div class="ui blue segment">
         <h3>@command.Name()</h3>
-        <form>
+        <form method="post">
+            @Html.AntiForgeryToken()
             <input type="text" name="command" style="display: none;" value="@command.FirstAlias">
             @if (command.RequiredArgs() > 0)
             {

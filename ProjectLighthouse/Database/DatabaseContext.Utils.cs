@@ -11,6 +11,7 @@ using LBPUnion.ProjectLighthouse.Types.Entities.Level;
 using LBPUnion.ProjectLighthouse.Types.Entities.Moderation;
 using LBPUnion.ProjectLighthouse.Types.Entities.Profile;
 using LBPUnion.ProjectLighthouse.Types.Entities.Token;
+using LBPUnion.ProjectLighthouse.Types.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace LBPUnion.ProjectLighthouse.Database;
@@ -58,7 +59,7 @@ public partial class DatabaseContext
         return await this.Users.Where(u => u.Username == username).Select(u => u.UserId).FirstOrDefaultAsync();
     }
 
-    public async Task<GameTokenEntity?> AuthenticateUser(UserEntity? user, NPTicket npTicket, string userLocation)
+    public async Task<GameTokenEntity?> AuthenticateUser(UserEntity? user, NPTicket npTicket, string userLocation, bool rePlanet = false)
     {
         if (user == null) return null;
 
@@ -68,7 +69,7 @@ public partial class DatabaseContext
             User = user,
             UserId = user.UserId,
             GameVersion = npTicket.GameVersion,
-            Platform = npTicket.Platform,
+            Platform = rePlanet ? Platform.RePlanet : npTicket.Platform,
             TicketHash = npTicket.TicketHash,
             LocationHash = CryptoHelper.Sha256Hash(userLocation),
             // we can get away with a low expiry here since LBP will just get a new token everytime it gets 403'd

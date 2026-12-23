@@ -12,7 +12,6 @@ using LBPUnion.ProjectLighthouse.Types.Logging;
 using LBPUnion.ProjectLighthouse.Types.Users;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using LBPUnion.ProjectLighthouse.Types.Matchmaking.MatchCommands;
 
 namespace LBPUnion.ProjectLighthouse.Servers.GameServer.Controllers.Login;
 
@@ -201,7 +200,8 @@ public class LoginController : ControllerBase
             return this.Forbid();
         }
 
-        token = await database.AuthenticateUser(user, npTicket, ipAddress);
+        
+        token = await database.AuthenticateUser(user, npTicket, ipAddress, this.Request.Query.ContainsKey("replanet"));
         if (token == null)
         {
             Logger.Warn($"Unable to find/generate a token for username {npTicket.Username}", LogArea.Login);

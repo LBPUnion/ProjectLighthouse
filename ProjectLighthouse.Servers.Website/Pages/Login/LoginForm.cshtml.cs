@@ -1,5 +1,6 @@
 #nullable enable
 using System.Web;
+using BCryptNet;
 using JetBrains.Annotations;
 using LBPUnion.ProjectLighthouse.Configuration;
 using LBPUnion.ProjectLighthouse.Database;
@@ -74,7 +75,7 @@ public class LoginForm : BaseLayout
             return this.Page();
         }
 
-        if (!BCrypt.Net.BCrypt.Verify(password, user.Password))
+        if (!BCrypt.Verify(password, user.Password))
         {
             Logger.Warn($"User {user.Username} (id: {user.UserId}) failed to login on web due to invalid password", LogArea.Login);
             this.Error = ServerConfiguration.Instance.Mail.MailEnabled
