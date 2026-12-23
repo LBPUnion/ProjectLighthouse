@@ -91,7 +91,7 @@ public class SetupTwoFactorPage : BaseLayout
     {
         string instanceName = ServerConfiguration.Instance.Customization.ServerName;
         string totpLink = CryptoHelper.GenerateTotpLink(user.TwoFactorSecret, HttpUtility.HtmlEncode(instanceName), user.Username);
-        return GenerateQrCode(totpLink, 6, Color.FromRgb(18, 18, 18), Color.Transparent, false);
+        return GenerateQrCode(totpLink, 6, Color.Parse("#121212"), Color.Transparent, false);
     }
 
     public async Task<IActionResult> OnPost([FromForm] string? code)

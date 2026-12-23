@@ -16,5 +16,6 @@ public enum Platform
     Vita = 2,
     PSP = 3,
     UnitTest = 4,
+    RePlanet = 5, // Put RePlanet in its own category as it's not 100% compatible with RPCS3
     Unknown = -1,
 }

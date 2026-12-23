@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using BCryptNet;
 using LBPUnion.ProjectLighthouse.Extensions;
 
 namespace LBPUnion.ProjectLighthouse.Helpers;
@@ -162,7 +163,7 @@ public static class CryptoHelper
 
     public static string Sha1Hash(byte[] bytes) => BitConverter.ToString(SHA1.HashData(bytes)).Replace("-", "");
 
-    public static string BCryptHash(string str) => BCrypt.Net.BCrypt.HashPassword(str);
+    public static string BCryptHash(string str) => BCrypt.HashPassword(str);
 
     #endregion
 }
