@@ -25,9 +25,9 @@ jobs:
 
       - name: Start MySQL
         if: ${{ matrix.os.database }}
-        uses: shogo82148/actions-setup-mysql@v1.40.0
+        uses: shogo82148/actions-setup-mysql@v1.57.0
         with:
-          mysql-version: '8.0'
+          mysql-version: '8.4'
           root-password: ${{ env.DB_PASSWORD }}
 
       - name: Create Lighthouse Database
